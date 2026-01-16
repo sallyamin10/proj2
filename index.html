@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقدمة في الحوسبة | إعداد: سالي شعلان</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            text-align: center;
+            padding: 40px 0 30px;
+            background: linear-gradient(120deg, #2c3e50, #4a6491);
+            color: white;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(44, 62, 80, 0.2);
+        }
+        
+        .title {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 150px;
+            height: 4px;
+            background-color: #4CAF50;
+            border-radius: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            margin-top: 20px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .author {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 8px 25px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* محتوى الصفحة */
+        .content-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f4f8;
+            font-size: 1.8rem;
+            position: relative;
+        }
+        
+        h2::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 80px;
+            height: 2px;
+            background-color: #4CAF50;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+        
+        /* قسم الميزات */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .feature-box {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border-top: 5px solid #4CAF50;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-box:hover {
+            background: #f0f7ff;
+            transform: translateY(-8px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #4a6491;
+            margin-bottom: 15px;
+        }
+        
+        .feature-title {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* قسم الجدول الزمني */
+        .timeline {
+            position: relative;
+            padding-right: 30px;
+            margin-top: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background-color: #4a6491;
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-right: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -37px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            border: 4px solid #4a6491;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-content {
+            background-color: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border-right: 3px solid #4CAF50;
+        }
+        
+        /* قسم المراجع */
+        .references {
+            background-color: #f0f7ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+        
+        .ref-list {
+            list-style-type: none;
+            margin-top: 15px;
+        }
+        
+        .ref-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #c3cfe2;
+            position: relative;
+            padding-right: 30px;
+        }
+        
+        .ref-list li:before {
+            content: "✓";
+            position: absolute;
+            right: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            color: #666;
+            font-size: 1rem;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .footer-name {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        /* تأثيرات تفاعلية */
+        .highlight {
+            background-color: #f0f7ff;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .quote {
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+            margin: 25px 0;
+            background-color: #f8fafc;
+            border-right: 4px solid #4CAF50;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            color: #4a6491;
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .content-card {
+                padding: 25px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline {
+                padding-right: 20px;
+            }
+            
+            .timeline-item {
+                padding-right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="title">مقدمة في الحوسبة</h1>
+            <p class="subtitle">رحلة في عالم التكنولوجيا والبيانات</p>
+            <div class="author">إعداد: سالي شعلان</div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <main>
+            <div class="content-card">
+                <h2>ما هي الحوسبة؟</h2>
+                <p>الحوسبة هي عملية استخدام <span class="highlight">الكمبيوتر</span> لتجميع ومعالجة وتخزين واسترجاع البيانات والمعلومات. إنها تشمل جميع الأنشطة التي تستخدم أجهزة الكمبيوتر لتحويل البيانات إلى معلومات مفيدة.</p>
+                
+                <p>تطورت الحوسبة من مجرد إجراء حسابات رقمية بسيطة إلى علم معقد يشمل <span class="highlight">الذكاء الاصطناعي</span>، <span class="highlight">علم البيانات</span>، <span class="highlight">الأمن السيبراني</span>، وغيرها من المجالات المتقدمة.</p>
+                
+                <div class="quote">
+                    "الحوسبة ليست عن أجهزة الكمبيوتر فقط، بل هي عن الحياة نفسها"
+                </div>
+                
+                <p>في عصرنا الحالي، أصبحت الحوسبة جزءًا أساسيًا من حياتنا اليومية. من الهواتف الذكية إلى السيارات ذاتية القيادة، ومن التطبيقات الطبية إلى الأنظمة المالية، تعمل الحوسبة على تغيير طريقة عيشنا وعملنا وتواصلنا.</p>
+            </div>
+            
+            <div class="content-card">
+                <h2>مجالات الحوسبة الرئيسية</h2>
+                <div class="features">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="feature-title">برمجة الكمبيوتر</h3>
+                        <p>كتابة الأوامر والتعليمات التي ينفذها الكمبيوتر لتحقيق مهام محددة باستخدام لغات البرمجة المختلفة.</p>
+                    </div>
+                    
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3 class="feature-title">قواعد البيانات</h3>
+                        <p>تنظيم وتخزين وإدارة كميات كبيرة من البيانات بطريقة تتيح الوصول السريع والاسترجاع الفعال.</p>
+                    </div>
+                    
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="feature-title">الأمن السيبراني</h3>
+                        <p>حماية الأنظمة والشبكات والبرامج من الهجمات الرقمية التي تهدف للوصول غير المصرح به.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h2>التطور الزمني للحوسبة</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1940s</div>
+                        <div class="timeline-content">ظهور أول أجهزة الكمبيوتر الإلكترونية العملاقة مثل ENIAC</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">1970s</div>
+                        <div class="timeline-content">انتشار أجهزة الكمبيوتر الشخصية وتطوير أنظمة التشغيل</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">1990s</div>
+                        <div class="timeline-content">ثورة الإنترنت وتصفح الويب العالمي</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2000s</div>
+                        <div class="timeline-content">انتشار الهواتف الذكية والحوسبة السحابية</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2010s - الآن</div>
+                        <div class="timeline-content">تطور الذكاء الاصطناعي والتعلم الآلي وإنترنت الأشياء</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h2>أهمية الحوسبة في العصر الحديث</h2>
+                <p>تساهم الحوسبة في جميع جوانب حياتنا:</p>
+                
+                <div class="references">
+                    <ul class="ref-list">
+                        <li>تحسين الرعاية الصحية من خلال أنظمة التشخيص الطبي</li>
+                        <li>تطوير التعليم عن بعد والتعلم الإلكتروني</li>
+                        <li>تحويل الاقتصاد عبر التجارة الإلكترونية والخدمات المالية</li>
+                        <li>تطوير وسائل النقل الذكية والأنظمة الآلية</li>
+                        <li>تمكين الاتصال العالمي عبر وسائل التواصل الاجتماعي</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 20px;">مع استمرار تطور التكنولوجيا، ستستمر الحوسبة في تشكيل مستقبلنا وتقديم حلول مبتكرة للتحديات العالمية.</p>
+            </div>
+        </main>
+        
+        <footer>
+            <p>تم إعداد هذه الصفحة كجزء من مقدمة في الحوسبة</p>
+            <p class="footer-name">إعداد وتصميم: سالي شعلان</p>
+            <p style="margin-top: 15px; font-size: 0.9rem;">© 2023 جميع الحقوق محفوظة | صفحة تعليمية عن الحوسبة</p>
+        </footer>
+    </div>
+    
+    <script>
+        // إضافة تفاعل بسيط للصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // إضافة تأثيرات للصناديق عند التمرير
+            const featureBoxes = document.querySelectorAll('.feature-box');
+            
+            // إضافة حدث النقر على العنوان الرئيسي
+            const mainTitle = document.querySelector('.title');
+            mainTitle.addEventListener('click', function() {
+                this.style.transition = 'color 0.5s';
+                this.style.color = this.style.color === 'rgb(76, 175, 80)' ? 'white' : '#4CAF50';
+            });
+            
+            // تأثير عند تحميل الصفحة
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+            
+            // تغيير لون الخلفية عند التمرير
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.scrollY;
+                const header = document.querySelector('header');
+                
+                if (scrollPosition > 50) {
+                    header.style.boxShadow = '0 8px 25px rgba(44, 62, 80, 0.3)';
+                } else {
+                    header.style.boxShadow = '0 8px 20px rgba(44, 62, 80, 0.2)';
+                }
+            });
+            
+            // رسالة ترحيب في وحدة التحكم
+            console.log('مرحبًا! تم تحميل صفحة "مقدمة في الحوسبة" بنجاح.');
+            console.log('إعداد: سالي شعلان');
+        });
+    </script>
+</body>
+</html>
